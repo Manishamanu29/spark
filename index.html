@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spark – your routine companion</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ff;--card:#fff;--ink:#241b3a;--mut:#6f6590;--ac:#ffb703;--pl:#4b2e83;--soft:#efe8ff;--bd:#e3d9fa;--ok:#1f9d6b;--h1:#ffd9a8;--h2:#ffb3c1;--h3:#c9b6ff;--hi:#241b3a;--nx:#4b2e83;--nxi:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15112a;--card:#211a3d;--ink:#f3edff;--mut:#b4a8d8;--soft:#2e2552;--bd:#3a3063;--pl:#d3bcff;--h1:#4b2e83;--h2:#2a1d5c;--h3:#1d1445;--hi:#f3edff;--nx:#d3bcff;--nxi:#15112a}}
+:root[data-theme="dark"]{--bg:#15112a;--card:#211a3d;--ink:#f3edff;--mut:#b4a8d8;--soft:#2e2552;--bd:#3a3063;--pl:#d3bcff;--h1:#4b2e83;--h2:#2a1d5c;--h3:#1d1445;--hi:#f3edff;--nx:#d3bcff;--nxi:#15112a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;line-height:1.2}
+#app{max-width:620px;margin:0 auto;padding:0 16px 110px}
+.hero{position:relative;overflow:hidden;margin:0 -16px 16px;padding:34px 22px 26px;background:linear-gradient(160deg,var(--h1),var(--h2) 60%,var(--h3));border-radius:0 0 34px 34px}
+.hero:before{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffe29a,#ffb70300 70%);opacity:.9}
+.hero h1{position:relative;font-size:30px;color:var(--hi)}.hero p{position:relative;margin:6px 0 0;color:var(--hi);opacity:.85}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px}
+.why{font-family:'Fraunces',serif;font-size:20px;color:var(--pl)}
+.row{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px}
+.next{background:var(--nx);color:var(--nxi);border:0}.next h3{font-size:22px}.next p{margin:8px 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;font-weight:700;background:var(--ac);color:#2b1a00}
+button.g{background:var(--soft);color:var(--pl)}button.x{background:none;color:var(--mut);padding:6px 10px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.it{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
+.it .t{color:var(--mut);font-size:14px;min-width:50px}.it .e{font-size:22px}.it .n{flex:1}.it.d .n{text-decoration:line-through;color:var(--mut)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--pl);background:none;padding:0;color:#fff}.it.d .chk{background:var(--ok);border-color:var(--ok)}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;width:100%}
+textarea{min-height:76px;resize:vertical}label{display:block;font-weight:700;margin:14px 0 6px}
+.ed{display:grid;grid-template-columns:96px 46px 1fr auto;gap:6px;margin-bottom:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:500;font-size:15px;text-decoration:none;display:inline-block}
+.chip.on{background:var(--pl);color:var(--nxi);border-color:var(--pl)}
+.rt{display:flex;gap:8px}.rt button{flex:1;background:var(--bg);border:2px solid var(--bd);font-size:24px;padding:8px 0}.rt button.on{border-color:var(--ac);background:var(--soft)}
+.m{padding:11px 14px;border-radius:18px;margin:8px 0;max-width:88%;white-space:normal}.m.u{background:var(--pl);color:var(--nxi);margin-left:auto}.m.b{background:var(--soft)}
+#msgs{min-height:200px;max-height:48vh;overflow:auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:100px;background:none;color:var(--mut);display:grid;font-size:11px;padding:5px 2px;border-radius:12px}nav button span{font-size:21px}nav button.on{color:var(--pl);background:var(--soft)}
+#toast{position:fixed;left:12px;right:12px;bottom:86px;max-width:580px;margin:0 auto;background:var(--ac);color:#2b1a00;padding:14px 16px;border-radius:16px;font-weight:500;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.foot{text-align:center;color:var(--mut);font-size:14px;margin-top:20px}.note{font-size:14px;color:var(--mut)}
+.tip{padding:10px 0;border-bottom:1px solid var(--bd)}.tip:last-child{border:0}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+const K='spark-v2',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString('en-CA')};
+const mins=t=>{const [h,m]=t.split(':');return +h*60+ +m};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\n/g,'<br>');
+const F=['😞','😕','😐','🙂','😄'];
+const DES=[['peace','🕊️','Peace of mind','Calm is a skill. Practise it one breath at a time.'],['health','💪','Health and energy','Every healthy choice today is a gift to your future self.'],['career','🚀','Career and money','Small focused hours build big careers.'],['love','💖','Love and relationships','You can only pour from a full heart, so fill yours first.'],['study','📚','Studies and learning','Consistency beats intensity. Show up for your learning today.'],['family','🏡','Family and home','A caring home begins with a cared-for you.'],['faith','🙏','Faith and gratitude','Gratitude turns what you have into enough.'],['confidence','🌟','Confidence and self-love','You are allowed to take up space and to begin again.'],['create','🎨','Creativity','Make something imperfect today. That is how art begins.']];
+const AFF=['I am worthy of love, starting with my own.','Small steps today are building the life I dream of.','I am allowed to begin again, as many times as I need.','My spark is still here, and it is growing.','I choose to take care of myself today.','I am proud of how far I have come.'];
+const TPL={balanced:['Balanced day',['07:00|🌅|Start slowly: water and a deep breath|ritual','07:30|🎯|Pick your top 3 for today|work','09:00|💼|Focus time|work','13:00|🍲|Lunch break|food','17:00|🚶|Move your body|body','19:30|🥗|Dinner|food','22:30|😴|Wind down and sleep|night']],
+student:['Student',['06:30|🌅|Wake up gently|ritual','08:00|📚|Classes or deep study|work','13:00|🍲|Lunch|food','15:00|🧠|Revise what you learned|work','17:30|🏃|Exercise or a walk|body','20:00|📖|Homework and practice|work','22:30|😴|Sleep|night']],
+home:['Parent and home',['06:30|🌅|A quiet moment just for you|ritual','08:00|🍳|Breakfast together|food','09:30|🏠|Home and family tasks|work','15:00|☕|A rest break for you|care','17:30|🚶|Fresh air or movement|body','19:30|🍽️|Family dinner|food','22:30|😴|Sleep|night']],
+heal:['Heal and grow',['07:00|🧘|Breathe and set your intention|ritual','08:00|🥣|A nourishing breakfast|food','10:00|✍️|One small step toward your dream|work','16:00|🌳|Time outside or gentle movement|body','18:00|🛁|Self-care time|care','20:00|💬|Connect with someone you love|care','22:30|😴|Sleep|night']],
+wellness:['Work, wellness and prayer',['06:30|🙏|Morning prayer or mantra|ritual','07:00|💼|Start work|work','13:00|🍲|Lunch on time|food','16:30|🏋️|Gym or a walk to relax|body','18:00|🛁|Bath and refresh|care','21:00|💊|Medicine and supplements (your own plan)|care','21:30|🙏|Pray and say thank you|night','22:00|😴|Sleep|night']],
+blank:['Start from scratch',[]]};
+const def=()=>({name:'',why:'',desires:[],other:'',creator:'',notif:false,tab:'today',aff:0,done:{},log:{},sent:{},chat:[],routine:[],tracks:[],projects:[],pid:'',wake:{t:'06:30',kind:'affirmation',txt:''}});
+let S;try{S={...def(),...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const D=()=>S.done[today()]||(S.done[today()]=[]),R=()=>[...S.routine].sort((a,b)=>mins(a.t)-mins(b.t));
+let DR={};
+function tpl(k){S.routine=TPL[k][1].map((s,i)=>{const a=s.split('|');return{id:'t'+i+Date.now(),t:a[0],e:a[1],title:a[2],cat:a[3]}})}
+function dl(){const l=DES.filter(d=>S.desires.includes(d[0]));if(!l.length)return S.other?'You said you want: '+esc(S.other)+'.':'Every small step counts.';return l[new Date().getDate()%l.length][3]}
+function msg(it){const n=esc(S.name||'friend'),w='“'+esc(S.why)+'”';
+const M={ritual:[`Good things start quietly, ${n}. A little peace for you before the day gets loud. 🌅`,`You said ${w}. This moment is where it begins.`],work:[`Time to begin, ${n}. Just 10 focused minutes, that is all we ask. 💪`,`Remember why you are here: ${w}`],food:[`${n}, your body is asking for care. Time for ${esc(it.title.toLowerCase())}. 😋`,`We saved your seat. Take your break, you have earned it. 🍽️`],body:[`Move a little, feel a lot better. Your future self says thank you. 🏋️`,`Strong body, calm mind. Let us go, ${n}.`],care:[`A little love for yourself: ${esc(it.title.toLowerCase())}. 🧴`,`Taking care of you is part of ${w}`],night:[`The day is almost done. Let us close it softly, ${n}. 🌙`,`You showed up today. That already counts. ✨`]}[it.cat]||[`Time for ${esc(it.title)}!`];
+let h=0;for(const c of it.id+today())h=(h*31+c.charCodeAt(0))>>>0;return M[h%M.length]+' <i>'+dl()+'</i>'}
+function toast(t){const e=$('#toast');e.innerHTML=t;e.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>e.style.display='none',7000)}
+function toggle(id){const d=D(),i=d.indexOf(id);i<0?d.push(id):d.splice(i,1);save();render();if(i<0&&R().every(x=>D().includes(x.id)))toast('🎉 Everything done today, '+esc(S.name)+'. You did something great.')}
+function go(t){S.tab=t;save();render();scrollTo(0,0)}
+function begin(){const n=$('#wn').value.trim(),w=$('#ww').value.trim();if(!n||!w){toast('Please add your name and your why to begin.');return}
+S.name=n;S.why=w;S.desires=$$('.chip.on').map(c=>c.dataset.k);S.other=$('#wo').value.trim();tpl($('#wt').value);S.tab=S.routine.length?'today':'plan';save();render()}
+function ed(id,k,v){const it=S.routine.find(x=>x.id===id);if(!it)return;it[k]=v;save();if(k==='t')render()}
+function del(id){S.routine=S.routine.filter(x=>x.id!==id);save();render()}
+function add(){const t=$('#nt').value,e=$('#ne').value||'⭐',n=$('#nn').value.trim();if(!t||!n){toast('Add a time and a name for the new step.');return}S.routine.push({id:'u'+Date.now(),t,e,title:n,cat:'care'});save();render()}
+function loadTpl(){if(S.routine.length&&!confirm('Replace your current route with this starter?'))return;tpl($('#lt').value);save();render()}
+function setf(k,v){S[k]=v;save();if(k==='creator')render()}
+function setw(k,v){S.wake[k]=v;save();if(k==='kind')render()}
+function more(){S.aff=(S.aff+1)%AFF.length;save();render()}
+function setr(k,n){DR[k]=n;$$('#r-'+k+' button').forEach((b,i)=>b.classList.toggle('on',i+1===n))}
+function saveNight(){const L={mood:DR.mood||0,energy:DR.energy||0,sleep:+$('#sl').value||0,food:$('#fd').value.trim(),goal:+$('#gp').value,w:$('#nw').value.trim(),g:$('#ng').value.trim()};
+if(!L.mood){toast('Tap how you felt today first.');return}S.log[today()]=L;save();render();toast('🌙 Saved. Sleep well, you did something great today.')}
+async function notif(){if(!('Notification' in window)){toast('Notifications are not supported here, but in-app nudges still work.');return}S.notif=(await Notification.requestPermission())==='granted';save();render()}
+function theme(){const r=document.documentElement;r.dataset.theme=getComputedStyle(r).getPropertyValue('--bg').trim()==='#15112a'?'light':'dark'}
+function wipe(){if(confirm('Delete all your data on this device?')){localStorage.removeItem(K);S=def();render()}}
+function ping(k,title,body,html){if(S.sent[k])return;S.sent[k]=1;save();toast(html);if(S.notif&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(title,{body})}catch(e){}}}
+function tick(){const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+if(S.name&&S.wake.t===hm&&!S.sent[today()+'wake']&&S.tracks.length)playAt(0,true);
+if(S.name&&S.wake.t===hm)ping(today()+'wake','Good morning '+S.name,wakeText(),'☀️ <b>Good morning, '+esc(S.name)+'</b><br>'+esc(wakeText()));
+for(const it of S.routine)if(it.t===hm&&!D().includes(it.id))ping(today()+it.id,it.e+' '+it.title,msg(it).replace(/<[^>]+>/g,''),it.e+' <b>'+esc(it.title)+'</b><br>'+msg(it))}
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('spark-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const tx=async(m,f)=>{const d=await idb();return new Promise((res,rej)=>{const q=f(d.transaction('t',m).objectStore('t'));q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+const AU=new Audio();let cur=-1,curUrl='';
+function pstat(){const t=$('#ptitle'),b=$('#pbtn'),s=$('#pseek');if(t)t.textContent=cur>=0?S.tracks[cur].name:'Pick a track';if(b)b.textContent=!AU.paused&&cur>=0?'⏸':'▶';if(s&&AU.duration)s.value=AU.currentTime/AU.duration*1000}
+['timeupdate','play','pause'].forEach(e=>AU.addEventListener(e,pstat));AU.addEventListener('ended',()=>playAt(cur+1));
+function ramp(){let v=0.05;clearInterval(ramp.i);ramp.i=setInterval(()=>{v=Math.min(1,v+0.05);AU.volume=v;if(v>=1)clearInterval(ramp.i)},3000)}
+async function playAt(i,fade){if(!S.tracks.length)return;i=(i+S.tracks.length)%S.tracks.length;try{const b=await tx('readonly',s=>s.get(S.tracks[i].id));if(!b){toast('That track is missing. Please add it again.');return}if(curUrl)URL.revokeObjectURL(curUrl);curUrl=URL.createObjectURL(b);AU.src=curUrl;cur=i;AU.volume=fade?0.05:1;await AU.play();if(fade)ramp()}catch(e){toast('🎧 Tap ▶ to play your wake-up music. Your browser needs one tap first.')}pstat()}
+function pp(){if(cur<0){playAt(0);return}AU.paused?AU.play():AU.pause()}
+function seek(v){if(AU.duration)AU.currentTime=v/1000*AU.duration}
+async function addTracks(inp){for(const f of inp.files){const id='k'+Date.now()+Math.random().toString(36).slice(2,6);try{await tx('readwrite',s=>s.put(f,id));S.tracks.push({id,name:f.name.replace(/\.[^.]+$/,'')})}catch(e){toast('Could not save that file on this device.')}}inp.value='';save();render()}
+async function rmTrack(id){const i=S.tracks.findIndex(t=>t.id===id);if(i<0)return;if(i===cur){AU.pause();cur=-1}else if(i<cur)cur--;S.tracks.splice(i,1);try{await tx('readwrite',s=>s.delete(id))}catch(e){}save();render()}
+function playerCard(){if(!S.tracks.length)return '';return `<div class="card" style="background:linear-gradient(135deg,#4b2e83,#2a1d5c);color:#fff;border:0"><div style="opacity:.8;font-size:14px">🎧 Your wake-up playlist</div><h3 id="ptitle" style="margin:6px 0 10px">${cur>=0?esc(S.tracks[cur].name):'Pick a track'}</h3><input id="pseek" type="range" min="0" max="1000" value="0" oninput="seek(this.value)" aria-label="Seek"><div class="row" style="justify-content:center;margin-top:10px"><button class="g" onclick="playAt(cur-1)" aria-label="Previous">⏮</button><button id="pbtn" style="width:58px;height:58px;border-radius:50%;font-size:22px" onclick="pp()" aria-label="Play or pause">${!AU.paused&&cur>=0?'⏸':'▶'}</button><button class="g" onclick="playAt(cur+1)" aria-label="Next">⏭</button></div><div class="chips">${S.tracks.map((t,i)=>`<button class="chip ${i===cur?'on':''}" onclick="playAt(${i})">${esc(t.name)}</button>`).join('')}</div></div>`}
+function wakeText(){const w=S.wake;return w.kind==='affirmation'?AFF[S.aff]:w.kind==='song'?'Your wake-up song: '+(w.txt||'not chosen yet'):w.txt||'Rise gently, today is yours.'}
+function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+function wakeCard(){const w=S.wake;const ic={affirmation:'✨ Today’s affirmation',song:'🎵 Your wake-up song',prayer:'🙏 Your morning prayer or chant',words:'💬 Words you chose to hear'}[w.kind];
+return `<div class="card"><h3>${ic}</h3><p class="why">${w.kind==='affirmation'?esc(AFF[S.aff]):esc(w.txt||'Set this in the Me tab.')}</p>${w.kind==='affirmation'?'<button class="g" onclick="more()">Another one</button>':w.kind==='song'&&w.txt?`<a class="chip" target="_blank" rel="noopener" href="${yt(w.txt)}">▶ Play on YouTube</a>`:''}</div>`}
+function data(){return [6,5,4,3,2,1,0].map(n=>{const d=dAgo(n),L=S.log[d],tot=S.routine.length||1,c=(S.done[d]||[]).length;return{d,L,c:Math.min(1,c/tot),wd:new Date(d+'T12:00').toLocaleDateString('en',{weekday:'narrow'})}})}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function bars(vals,max,col){const w=30;return `<svg viewBox="0 0 210 78" width="100%" role="img">${vals.map((v,i)=>{const h=v==null?3:Math.max(3,v/max*56);return `<rect x="${i*w+4}" y="${60-h}" width="22" height="${h}" rx="6" fill="${col}" opacity="${v==null?.25:1}"/><text x="${i*w+15}" y="74" text-anchor="middle" font-size="10" fill="var(--mut)">${P.days[i].wd}</text>`}).join('')}</svg>`}
+let P;
+function insights(){const t=[],ls=P.days.filter(x=>x.L).map(x=>x.L);if(!ls.length)return['Do your first night check-in to unlock personal insights.'];
+const sl=avg(ls.filter(l=>l.sleep).map(l=>l.sleep)),mo=avg(ls.map(l=>l.mood)),g=avg(ls.map(l=>l.goal)),cp=avg(P.days.map(x=>x.c)),fd=ls.filter(l=>l.food).length;
+if(sl!=null&&sl<6.5)t.push(`You are sleeping about ${sl.toFixed(1)} hours. Try a fixed bedtime and screens off 30 minutes earlier. Sleep powers mood and focus.`);
+if(mo<=2.5)t.push('Your mood has been low lately. Be gentle with yourself. Talking to the Companion, a trusted person or a professional can really help.');
+if(mo>=4)t.push('Your mood has been bright. Notice what is working, and keep doing it.');
+if(ls.length>=4){const a=avg(ls.slice(-2).map(l=>l.mood)),b=avg(ls.slice(0,-2).map(l=>l.mood));if(a>b+.4)t.push('Your mood is improving compared with earlier this week. Well done.');if(a<b-.4)t.push('Your mood dipped recently. Look at what changed: sleep, food or stress.')}
+if(cp<.5)t.push('You completed less than half of your route. Keep your best 3 steps and grow slowly. Small and steady wins.');
+if(cp>=.7)t.push('You are following your route beautifully. That is real self-respect.');
+if(g<40)t.push('You feel far from your goals. Pick one 10-minute action toward your dream tomorrow. Tiny steps close big gaps.');
+if(g>=65)t.push('You feel close to your goals. Set the next bigger step.');
+if(fd<3)t.push('Note what you eat in the night check-in. Spotting how food affects energy helps you feel better.');
+return t.length?t:['You are building a steady rhythm. Keep checking in each night.']}
+function view(){
+if(!S.name||!S.why)return `<div class="hero"><h1>Welcome to Spark ✨</h1><p>A caring companion for your daily routine and your dreams.</p></div>
+<div class="card"><label for="wn">What should I call you?</label><input id="wn" placeholder="Your name">
+<label for="ww">What is your why? What do you want for yourself on this journey?</label><textarea id="ww" placeholder="For example: I want to reconnect with myself, grow with care, and shape a life that feels truly mine."></textarea>
+<label>What do you desire most? Pick any.</label><div class="chips">${DES.map(d=>`<button class="chip" data-k="${d[0]}" onclick="this.classList.toggle('on')">${d[1]} ${d[2]}</button>`).join('')}</div>
+<label for="wo">Something else? Type it here.</label><input id="wo" placeholder="Anything else you want to work toward">
+<label for="wt">Pick a starter routine. You can change everything later.</label><select id="wt">${Object.entries(TPL).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+<p><button onclick="begin()">Begin my journey</button></p></div>`;
+const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',L=R(),d=D(),n=L.filter(x=>d.includes(x.id)).length,tot=L.length||1;
+const nowM=h*60+new Date().getMinutes(),pend=L.filter(x=>!d.includes(x.id)),nx=pend.find(x=>mins(x.t)>=nowM-90)||pend[0];
+if(S.tab==='today'){const C=213.6,days=Object.values(S.done).filter(a=>a.length).length;
+return `<div class="hero"><h1>${g}, ${esc(S.name)}</h1><p>${days?`You have shown up on ${days} day${days>1?'s':''}. Every one counts.`:'Today is a good day to begin.'}</p></div>
+<div class="card"><div class="why">“${esc(S.why)}”</div><p class="note" style="margin:8px 0 0">${dl()}</p></div>
+<div class="card row"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C-C*n/tot}"/></svg><b>${n}/${L.length}</b></div><div><h3>${n===L.length&&n?'All done!':'Your day so far'}</h3><div class="note">${n} of ${L.length} steps with love</div></div></div>
+${h<12?playerCard()+wakeCard():''}${breatheCard()}
+${nx?`<div class="card next"><div style="opacity:.8;font-size:14px">Next up · ${nx.t}</div><h3>${nx.e} ${esc(nx.title)}</h3><p>${msg(nx)}</p><button onclick="toggle('${nx.id}')">Done ✓</button></div>`:L.length?`<div class="card next"><h3>🌙 You did it today</h3><p>Do your night check-in and rest well.</p><button onclick="go('night')">Night check-in</button></div>`:`<div class="card next"><h3>🌱 Start your route</h3><p>Add your first step and make today yours.</p><button onclick="go('plan')">Build my route</button></div>`}
+<div class="card">${L.map(x=>`<div class="it ${d.includes(x.id)?'d':''}"><span class="t">${x.t}</span><span class="e">${esc(x.e)}</span><span class="n">${esc(x.title)}</span><button class="chk" aria-label="Mark ${esc(x.title)} done" onclick="toggle('${x.id}')">${d.includes(x.id)?'✓':''}</button></div>`).join('')}</div>`}
+if(S.tab==='plan')return `<div class="hero"><h1>Your daily route</h1><p>Build the day you want. Change anything, any time.</p></div>
+<div class="card">${L.map(x=>`<div class="ed"><input type="time" value="${x.t}" aria-label="Time" onchange="ed('${x.id}','t',this.value)"><input value="${esc(x.e)}" aria-label="Emoji" onchange="ed('${x.id}','e',this.value)"><input value="${esc(x.title)}" aria-label="Step" onchange="ed('${x.id}','title',this.value)"><button class="x" aria-label="Delete" onclick="del('${x.id}')">✕</button></div>`).join('')||'<p class="note">No steps yet. Add one below.</p>'}</div>
+<div class="card"><h3>Add a step</h3><div class="ed" style="margin-top:10px"><input id="nt" type="time" aria-label="Time"><input id="ne" placeholder="⭐" aria-label="Emoji"><input id="nn" placeholder="e.g. Drink water" aria-label="Step name"><button onclick="add()">Add</button></div><p class="note">Meals, medicine and supplements: add only what you or your doctor already chose. Spark reminds you and gives no medical advice.</p></div>
+${sugCard()}<div class="card"><h3>Starter routines</h3><p class="note">Load a starter and make it yours.</p><select id="lt">${Object.entries(TPL).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select><p><button class="g" onclick="loadTpl()">Use this starter</button></p></div>`;
+if(S.tab==='studio')return studio();
+if(S.tab==='night'){const t=S.log[today()]||{};DR={mood:t.mood,energy:t.energy};const rt=k=>`<div class="rt" id="r-${k}" role="group">${F.map((f,i)=>`<button class="${DR[k]===i+1?'on':''}" aria-label="${i+1} of 5" onclick="setr('${k}',${i+1})">${f}</button>`).join('')}</div>`;
+return `<div class="hero"><h1>Tonight, look back 🌙</h1><p>See what you did, notice how you feel, and say thank you.</p></div>
+<div class="card"><label>How did you feel today?</label>${rt('mood')}<label>How was your energy?</label>${rt('energy')}
+<label for="sl">Hours you slept last night</label><input id="sl" type="number" min="0" max="14" step="0.5" value="${t.sleep||''}" placeholder="e.g. 7.5">
+<label for="fd">What did you eat today?</label><textarea id="fd" placeholder="Breakfast, lunch, dinner, snacks, water">${esc(t.food||'')}</textarea>
+<label for="gp">How close do you feel to your goals today? <b id="gv">${t.goal||50}%</b></label><input id="gp" type="range" min="0" max="100" step="5" value="${t.goal||50}" oninput="$('#gv').textContent=this.value+'%'">
+<label for="nw">I have done something great today:</label><textarea id="nw" placeholder="Even a small thing counts.">${esc(t.w||'')}</textarea>
+<label for="ng">I am thankful for:</label><textarea id="ng" placeholder="Thank you for…">${esc(t.g||'')}</textarea><p><button onclick="saveNight()">Save and sleep well</button></p></div>
+${Object.entries(S.log).filter(([k,v])=>v.w).sort().reverse().slice(0,7).map(([k,v])=>`<div class="card"><b>${k}</b><br>${fmt(v.w)}${v.g?`<br><span class="note">Thankful: ${esc(v.g)}</span>`:''}</div>`).join('')}`}
+if(S.tab==='prog'){P={days:data()};const ls=P.days.filter(x=>x.L).map(x=>x.L),sc=ls.length?Math.round(avg(P.days.filter(x=>x.L).map(x=>avg([(x.L.mood-1)/4,x.L.energy?(x.L.energy-1)/4:(x.L.mood-1)/4,x.L.sleep?Math.min(x.L.sleep/8,1):.6,x.c])))*100):null;
+const ch=(t,v,m,c)=>`<div class="card"><h3 style="font-size:17px">${t}</h3>${bars(v,m,c)}</div>`;
+return `<div class="hero"><h1>Your progress</h1><p>The last 7 days, shown with kindness.</p></div>
+<div class="card row"><div class="ring"><b style="font-size:22px;position:static">${sc==null?'–':sc}</b></div><div><h3>Wellbeing trend</h3><div class="note">${sc==null?'Complete a night check-in to see it.':'Mixes mood, energy, sleep and routine. It is a gentle guide, not a diagnosis.'}</div></div></div>
+${ch('Mood',P.days.map(x=>x.L?x.L.mood:null),5,'#f59f00')}${ch('Sleep (hours)',P.days.map(x=>x.L&&x.L.sleep?x.L.sleep:null),10,'#7c5cff')}${ch('Routine completed',P.days.map(x=>x.c),1,'#1f9d6b')}${ch('Closeness to goals',P.days.map(x=>x.L?x.L.goal:null),100,'#ff6b9a')}
+${badgeCard()}<div class="card"><h3>Suggestions for you</h3>${insights().map(x=>`<div class="tip">${esc(x)}</div>`).join('')}<p><button class="g" onclick="go('chat')">Talk to Spark</button></p></div>`}
+if(S.tab==='chat')return `<div class="hero"><h1>Talk to Spark 💬</h1><p>Share what you feel, any time. No judgment.</p></div>
+<div class="card"><div id="msgs">${chatHTML()||'<p class="note">Hi '+esc(S.name)+'. How are you feeling right now? You can also ask me to find resources for your goals.</p>'}</div>
+<div class="chips">${['I feel low today','I need motivation','Find resources for my goals'].map(q=>`<button class="chip" onclick="ask('${q}')">${q}</button>`).join('')}</div>
+<label for="ci" class="note" style="font-weight:400">Type here</label><textarea id="ci" placeholder="Tell me anything…"></textarea><p><button onclick="ask()">Send</button></p>
+<p class="note">Spark is an AI companion, not a therapist, and cannot give medical advice. If you are in danger or thinking of harming yourself, contact local emergency services or a crisis line right now (in the US, call or text 988).</p></div>`;
+return `<div class="hero"><h1>About you</h1><p>Make Spark feel like yours.</p></div>
+<div class="card"><label for="sn">Your name</label><input id="sn" value="${esc(S.name)}" onchange="setf('name',this.value)">
+<label for="sw">Your why</label><textarea id="sw" onchange="setf('why',this.value)">${esc(S.why)}</textarea>
+<label>Your desires</label><div class="chips">${DES.map(d=>`<button class="chip ${S.desires.includes(d[0])?'on':''}" onclick="this.classList.toggle('on');S.desires=$$('.chip[onclick*=toggle].on').map(c=>c.dataset.k);save()" data-k="${d[0]}">${d[1]} ${d[2]}</button>`).join('')}</div>
+<label for="so">Something else you want</label><input id="so" value="${esc(S.other)}" onchange="setf('other',this.value)">
+<label for="sc">Idea by (creator name shown below)</label><input id="sc" value="${esc(S.creator)}" onchange="setf('creator',this.value)"></div>
+<div class="card"><h3>Your wake-up</h3><label for="wk">What do you want to hear when you wake up?</label><select id="wk" onchange="setw('kind',this.value)">${[['affirmation','An affirmation'],['song','A song'],['prayer','A prayer or chant'],['words','My own words']].map(o=>`<option value="${o[0]}" ${S.wake.kind===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+${S.wake.kind==='affirmation'?'':`<label for="wx">${S.wake.kind==='song'?'Song name and artist':'Type it here'}</label><textarea id="wx" onchange="setw('txt',this.value)">${esc(S.wake.txt)}</textarea>`}
+<label for="wtm">Wake-up time</label><input id="wtm" type="time" value="${S.wake.t}" onchange="setw('t',this.value)">
+<p><button class="g" id="rb" onclick="recToggle()">🎙 Record a message to myself</button></p><label for="wf">🎧 Your own music or recordings from this device</label><input id="wf" type="file" accept="audio/*" multiple onchange="addTracks(this)">
+${S.tracks.map(t=>`<div class="tip row"><span style="flex:1">🎵 ${esc(t.name)}</span><button class="x" aria-label="Remove ${esc(t.name)}" onclick="rmTrack('${t.id}')">✕</button></div>`).join('')}
+<p class="note">Your music stays on this device. At wake-up time it starts softly and rises slowly, if Spark is open and you have tapped on the page once. Otherwise tap ▶ on the Today page.</p></div>
+<div class="card"><h3>Reminders</h3><p class="note">Nudges appear while Spark is open. Add it to your home screen and allow notifications for the best experience.</p><button onclick="notif()">${S.notif?'Notifications are on ✓':'Turn on notifications'}</button> <button class="g" onclick="theme()">Light or dark</button> <button class="g" onclick="exp()">Export my data</button></div>
+<div class="card"><p class="note">Spark is a support tool, not medical care. If sadness feels heavy, please talk to someone you trust or a professional.</p><button class="x" onclick="wipe()">Delete my data</button></div>`}
+const ik=()=>'i'+Date.now()+Math.random().toString(36).slice(2,6);
+async function shrink(f){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
+async function loadImgs(){for(const e of $$('img[data-id]')){if(e.src)continue;try{const b=await tx('readonly',s=>s.get(e.dataset.id));if(b)e.src=URL.createObjectURL(b)}catch(x){}}}
+const PJ=()=>S.projects.find(p=>p.id===S.pid);
+function newProj(){const t=$('#pt').value.trim();if(!t){toast('Give your project a name first.');return}const p={id:ik(),title:t,kind:$('#pk').value,note:$('#pn').value.trim(),imgs:[],chat:[]};S.projects.unshift(p);S.pid=p.id;save();render()}
+function openP(id){S.pid=id;save();render()}
+async function delP(){const p=PJ();if(!p||!confirm('Delete this project and its photos?'))return;for(const i of p.imgs){try{await tx('readwrite',s=>s.delete(i))}catch(e){}}S.projects=S.projects.filter(x=>x!==p);S.pid='';save();render()}
+async function addImgs(inp){const p=PJ();if(!p)return;for(const f of inp.files){const id=ik();try{const b=await shrink(f);await tx('readwrite',s=>s.put(b,id));p.imgs.push(id)}catch(e){toast('Could not save that photo on this device.')}}inp.value='';save();render()}
+const chatH=(a,img)=>a.map(m=>`<div class="m ${m.r}">${fmt(m.t)}${m.q&&m.q.length?`<div class="chips">${m.q.map(q=>`<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?${img?'tbm=isch&':''}q=${encodeURIComponent(q)}">${img?'🖼️':'🔎'} ${esc(q)}</a>`).join('')}</div>`:''}</div>`).join('');
+function updF(p){const e=$('#fmsgs');if(e){e.innerHTML=chatH(p.chat,1)||'<p class="note">Hi! Tell me about this project, or add a photo and ask what I think.</p>';e.scrollTop=e.scrollHeight}}
+async function friend(q){const p=PJ();q=(q||($('#fq')||{}).value||'').trim();if(!p||busy)return;if(!q&&!p.imgs.length){toast('Ask something or add a photo first.');return}
+q=q||'Please look at my photos and tell me what you honestly think.';busy=true;if($('#fq'))$('#fq').value='';p.chat.push({r:'u',t:q});const m={r:'b',t:'…'};p.chat.push(m);updF(p);
+try{const sample=window.claude&&await claude.use('sample');if(!sample)throw{code:'none'};const imgs=[];
+if(p.imgs.length&&(await sample.limits()).images)for(const id of p.imgs.slice(-3)){const b=await tx('readonly',s=>s.get(id));if(b)imgs.push(b)}
+const des=DES.filter(d=>S.desires.includes(d[0])).map(d=>d[2]).join(', ')||'not chosen',hist=p.chat.slice(-12,-1).map(x=>(x.r==='u'?'User: ':'Spark: ')+x.t).join('\n');
+const pr=`You are Spark, ${S.name}'s caring best friend and guide inside a goals app. Be warm, honest and encouraging, like a close friend who believes in them. For ideas, be concrete and practical (colours, layout, materials, small-budget options) and tie them to their dreams. For their own work, name one or two specific things you genuinely like, then give one gentle improvement idea. Keep replies under 170 words, no markdown. You cannot create or edit pictures, but you can describe ideas. End with one last line: SEARCH: short inspiration phrase | short inspiration phrase | short inspiration phrase.\n\nAbout them: why: ${S.why}; desires: ${des}${S.other?'; also: '+S.other:''}.\nProject: ${p.title} (${p.kind}). Notes: ${p.note||'none'}. ${imgs.length?'Their photos are attached.':'No photos yet.'}\n\nConversation:\n${hist}\nUser: ${q}\nSpark:`;
+const o={cache:false,onText:({text:t})=>{m.t=t.replace(/SEARCH:[\s\S]*$/,'').trim()||'…';updF(p)}};if(imgs.length)o.images=imgs;
+const r=await sample(pr,o),f=r.text||'',mt=f.match(/SEARCH:\s*(.+)$/m);m.t=f.replace(/SEARCH:[\s\S]*$/,'').trim()||'I am here with you.';m.q=mt?mt[1].split('|').map(s=>s.trim()).filter(Boolean).slice(0,3):[]}
+catch(e){m.t=e&&e.code==='not_granted'?'I need your permission to chat and look at photos. Please allow it and try again.':e&&e.code==='none'?'I can only chat when this page is opened from Claude.':'I could not do that just now. Please try again in a moment.'}
+p.chat=p.chat.slice(-30);save();busy=false;updF(p)}
+function studio(){const p=PJ(),KD=['Room decor','Painting','Drawing','Writing','Crafts','Cooking','Music','Photography','Other'];
+if(!p)return `<div class="hero"><h1>Your creative studio 🎨</h1><p>Hobbies build confidence. Create, grow and share with your best friend beside you.</p></div>
+<div class="card"><h3>Start a new project</h3><label for="pt">What are you creating?</label><input id="pt" placeholder="e.g. Decorate my room this weekend"><label for="pk">Kind of project</label><select id="pk">${KD.map(k=>`<option>${k}</option>`).join('')}</select><label for="pn">Notes or dreams for it (optional)</label><textarea id="pn" placeholder="Colours I love, the mood I want, a deadline…"></textarea><p><button onclick="newProj()">Create project</button></p></div>
+${S.projects.map(x=>`<div class="card row" style="cursor:pointer" onclick="openP('${x.id}')"><div style="width:64px;height:64px;border-radius:14px;background:var(--soft);overflow:hidden;flex:none">${x.imgs[0]?`<img data-id="${x.imgs[0]}" alt="" style="width:100%;height:100%;object-fit:cover">`:'<div style="font-size:30px;text-align:center;line-height:64px">🎨</div>'}</div><div><h3 style="font-size:18px">${esc(x.title)}</h3><div class="note">${esc(x.kind)} · ${x.imgs.length} photo${x.imgs.length===1?'':'s'}</div></div></div>`).join('')}`;
+return `<div class="hero"><h1>${esc(p.title)}</h1><p>${esc(p.kind)}${p.note?' · '+esc(p.note):''}</p></div>
+<div class="card"><button class="x" onclick="openP('')">← All projects</button><div class="chips">${p.imgs.map(i=>`<img data-id="${i}" alt="Project photo" style="width:calc(50% - 4px);border-radius:14px">`).join('')}</div><label for="pf">📷 Add photos of your room or your work</label><input id="pf" type="file" accept="image/*" multiple onchange="addImgs(this)"></div>
+<div class="card"><h3>Your best friend, Spark 💛</h3><div id="fmsgs" style="max-height:48vh;overflow:auto"></div><div class="chips">${['Give me ideas for this','What do you love about my work?','How can I make it better?'].map(q=>`<button class="chip" onclick="friend('${q}')">${q}</button>`).join('')}</div><label for="fq" class="note" style="font-weight:400">Ask anything</label><textarea id="fq" placeholder="Tell me what you want to create, or how you feel about it…"></textarea><p><button onclick="friend()">Send</button></p>
+<p class="note">Spark can look at your photos and share ideas, honest feedback and inspiration searches. It cannot create pictures. Your photos stay private on this device. Public sharing will come later.</p></div><p><button class="x" onclick="delP()">Delete this project</button></p>`}
+let SUG=[];
+function sugCard(){return `<div class="card"><h3>✨ Let Spark design your routine</h3><p class="note">Answer a few questions and your friend will suggest a day that fits your life and dreams.</p>
+<div class="ed" style="grid-template-columns:1fr 1fr"><div><label for="qw">I wake up at</label><input id="qw" type="time" value="${S.wake.t}"></div><div><label for="qs">I want to sleep at</label><input id="qs" type="time" value="22:30"></div></div>
+<label for="qh">What fills most of my day?</label><select id="qh"><option>Work</option><option>Study</option><option>Home and family</option><option>A bit of everything</option></select>
+<label for="qf">Free time for myself</label><select id="qf"><option>About 30 minutes</option><option>1 to 2 hours</option><option>3 hours or more</option></select>
+<label for="qx">Anything else? (hobbies, health, prayer, medicine times…)</label><textarea id="qx"></textarea><p><button id="sgo" onclick="suggest()">Suggest my routine</button></p>
+${SUG.length?`<div>${SUG.map(x=>`<div class="it"><span class="t">${esc(x.t)}</span><span class="e">${esc(x.e||'⭐')}</span><span class="n">${esc(x.title)}</span></div>`).join('')}<p><button onclick="useSug()">Use this routine</button></p></div>`:''}</div>`}
+async function suggest(){const g=id=>$('#'+id).value,b=$('#sgo');b.textContent='Thinking…';b.disabled=true;
+try{const sample=window.claude&&await claude.use('sample');if(!sample)throw 0;const des=DES.filter(d=>S.desires.includes(d[0])).map(d=>d[2]).join(', ')||'not chosen';
+const r=await sample.json(`Design a caring, realistic daily routine for ${S.name}. Wake ${g('qw')}, sleep ${g('qs')}. Most of the day: ${g('qh')}. Free time for themselves: ${g('qf')}. Their why: ${S.why}. Desires: ${des}. Extra: ${g('qx')||'none'}. Include meals, breaks, movement, a morning and an evening ritual that fit them, and time for their desires or hobbies. Give no medical advice or diet or dose instructions; add a medicine or supplement reminder only if they mentioned it. Return ONLY a JSON array of 8 to 13 objects in time order, each like {"t":"HH:MM","e":"one emoji","title":"short step","cat":"ritual or work or food or body or care or night"}.`);
+SUG=(Array.isArray(r)?r:[]).filter(x=>x&&/^\d\d:\d\d$/.test(x.t)&&x.title).slice(0,14);if(!SUG.length)throw 0;render()}
+catch(e){b.textContent='Suggest my routine';b.disabled=false;toast('I could not make a routine just now. Please try again.')}}
+function useSug(){S.routine=SUG.map((x,i)=>({id:'g'+i+Date.now(),t:x.t,e:x.e||'⭐',title:String(x.title).slice(0,60),cat:['ritual','work','food','body','care','night'].includes(x.cat)?x.cat:'care'}));SUG=[];save();go('today')}
+function badgeCard(){const dd=Object.values(S.done).filter(a=>a.length).length;return `<div class="card"><h3>Milestones</h3><div class="chips">${[1,3,7,14,30].map(n=>`<span class="chip ${dd>=n?'on':''}">${dd>=n?'🏅':'🔒'} ${n} day${n>1?'s':''}</span>`).join('')}</div></div><div class="card"><h3>This week</h3><p class="note">Let your friend write you a weekly letter from your check-ins.</p><button class="g" onclick="weekAsk()">Write my weekly letter</button></div>`}
+function weekAsk(){const ls=P.days.filter(x=>x.L),b=ls.slice().sort((a,c)=>c.L.mood-a.L.mood)[0],sl=avg(ls.filter(x=>x.L.sleep).map(x=>x.L.sleep));go('chat');ask(`Please write my warm weekly letter in under 120 words. This week I checked in ${ls.length} nights, completed ${Math.round(avg(P.days.map(x=>x.c))*100)}% of my routine, slept about ${sl?sl.toFixed(1):'unknown'} hours on average, and my best day was ${b?b.d:'not clear yet'}. Celebrate me, name one thing to improve, and give me one goal for next week.`)}
+function breatheCard(){return `<div class="card"><div class="row"><div style="flex:1"><h3>🫁 One-minute breathing</h3><div class="note" id="bt">Slow breath in, longer breath out.</div></div><button class="g" onclick="breathe()">Start</button></div><div id="bc" style="display:none;margin:18px auto 8px;width:80px;height:80px;border-radius:50%;background:var(--ac);transition:transform 4s ease-in-out"></div></div>`}
+function breathe(){let n=0;const c=$('#bc'),t=$('#bt');c.style.display='block';clearTimeout(breathe.i);const step=()=>{if(n>=12){t.textContent='Well done. Notice how you feel. 💛';c.style.display='none';return}const inn=n%2===0;t.textContent=inn?'Breathe in…':'Breathe out…';c.style.transitionDuration=inn?'4s':'6s';c.style.transform=inn?'scale(1.7)':'scale(1)';n++;breathe.i=setTimeout(step,inn?4000:6000)};step()}
+let rec,chunks=[];
+async function recToggle(){if(rec&&rec.state==='recording'){rec.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(chunks,{type:rec.mimeType||'audio/webm'}),id='k'+Date.now();try{await tx('readwrite',s=>s.put(b,id));S.tracks.push({id,name:'My voice note '+new Date().toLocaleDateString()});save();render()}catch(e){toast('Could not save the recording.')}};rec.start();$('#rb').textContent='⏹ Stop recording'}catch(e){toast('The microphone is not available here. Please allow it, or open Spark in your browser.')}}
+async function exp(){try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'spark-backup.json',data:JSON.stringify({...S,chat:[]},null,1)})}catch(e){toast('Saving files is not available here.')}}
+function chatHTML(){return S.chat.map(m=>`<div class="m ${m.r}">${fmt(m.t)}${m.q&&m.q.length?`<div class="chips">${m.q.map(q=>`<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">🔎 ${esc(q)}</a>`).join('')}</div>`:''}</div>`).join('')}
+let busy=false;
+function upd(){const e=$('#msgs');if(e){e.innerHTML=chatHTML();e.scrollTop=e.scrollHeight}}
+async function ask(text){text=(text||($('#ci')||{}).value||'').trim();if(!text||busy)return;busy=true;if($('#ci'))$('#ci').value='';
+S.chat.push({r:'u',t:text});const m={r:'b',t:'…'};S.chat.push(m);upd();
+try{const sample=window.claude&&await claude.use('sample');if(!sample)throw{code:'none'};
+const L=S.log[today()]||S.log[dAgo(1)]||{},des=DES.filter(d=>S.desires.includes(d[0])).map(d=>d[2]).join(', ')||'not chosen',hist=S.chat.slice(-12,-1).map(x=>(x.r==='u'?'User: ':'Spark: ')+x.t).join('\n');
+const p=`You are Spark, a warm, supportive companion inside a routine and goals app. You are not a therapist and never diagnose. Listen first, reflect their feelings in plain kind words, then offer one or two small, doable steps tied to their goals. Keep replies under 150 words, no markdown. If they ask for resources, ideas or learning material, say what to look for and end with one last line: SEARCH: short search phrase one | short search phrase two | short search phrase three. If they mention wanting to die, harming themselves or being in danger, respond with care, urge them to contact local emergency services or a crisis line right now (in the US, call or text 988) and to reach a trusted person, and give no methods.\n\nAbout the user: name ${S.name}; why: ${S.why}; desires: ${des}${S.other?'; also wants: '+S.other:''}; latest check-in mood ${L.mood||'n/a'}/5, sleep ${L.sleep||'n/a'}h.\n\nConversation:\n${hist}\nUser: ${text}\nSpark:`;
+const r=await sample(p,{cache:false,onText:({text:t})=>{m.t=t.replace(/SEARCH:[\s\S]*$/,'').trim()||'…';upd()}});
+const f=r.text||'',mt=f.match(/SEARCH:\s*(.+)$/m);m.t=f.replace(/SEARCH:[\s\S]*$/,'').trim()||'I am here with you.';m.q=mt?mt[1].split('|').map(s=>s.trim()).filter(Boolean).slice(0,3):[]}
+catch(e){m.t=e&&e.code==='not_granted'?'I need your permission to chat. Please allow it and try again.':e&&e.code==='rate_limited'?'I need a short rest. Please try again in a moment.':'I can only chat when this page is opened from Claude. Your routine and tracking still work.'}
+S.chat=S.chat.slice(-30);save();busy=false;upd()}
+function render(){$('#app').innerHTML=view()+`<div class="foot">${S.creator?'Idea by '+esc(S.creator)+' · ':''}Free and open source ✨</div>`;
+let nav=$('#nav');if(!nav){nav=document.createElement('nav');nav.id='nav';document.body.appendChild(nav)}
+nav.style.display=S.name&&S.why?'flex':'none';
+nav.innerHTML=[['today','☀️','Today'],['plan','🗓️','Route'],['studio','🎨','Studio'],['night','🌙','Night'],['prog','📈','Progress'],['chat','💬','Spark'],['me','💛','Me']].map(x=>`<button class="${S.tab===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('');
+if(S.tab==='chat')upd();loadImgs();if(S.tab==='studio'&&PJ())updF(PJ())}
+render();tick();setInterval(tick,20000);
+</script></body></html>
